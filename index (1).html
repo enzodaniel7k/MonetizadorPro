@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d9488">
+<title>MonetizaPro</title>
+<style>
+:root{--bg:#eef7f5;--card:#ffffff;--tx:#0f1f1c;--mut:#5b6f6b;--pri:#0d9488;--pri2:#2563eb;--in:#16a34a;--out:#e11d48;--bd:#d7ebe7;--warn:#f59e0b;--shadow:0 8px 24px rgba(13,148,136,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1716;--card:#122321;--tx:#eaf7f4;--mut:#93aca7;--pri:#2dd4bf;--pri2:#60a5fa;--in:#4ade80;--out:#fb7185;--bd:#1f3a37;--warn:#fbbf24;--shadow:0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:100px;background:radial-gradient(circle at 100% 0%,rgba(13,148,136,.18),transparent 45%),radial-gradient(circle at 0% 100%,rgba(37,99,235,.12),transparent 40%),var(--bg);min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px}
+h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.01em}h2{font-size:16px;margin:0 0 10px;font-weight:700}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.k{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}.v{font-size:22px;font-weight:800;margin-top:4px}
+.in{color:var(--in)}.out{color:var(--out)}.warn{color:var(--warn)}
+.big{background:linear-gradient(135deg,#0d9488,#2563eb);color:#fff;border:0;box-shadow:0 14px 34px rgba(37,99,235,.28);padding:20px}
+.big .k{color:#d1fae5}.big .v{font-size:36px;letter-spacing:-.02em}
+nav{position:fixed;bottom:12px;left:12px;right:12px;background:var(--card);border:1px solid var(--bd);border-radius:22px;display:flex;padding:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.14)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:8px 4px;font-size:12px;cursor:pointer;border-radius:16px;font-weight:600}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:#fff;background:linear-gradient(135deg,#0d9488,#2563eb);font-weight:800}
+.fab{position:fixed;right:20px;bottom:96px;width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,#0d9488,#2563eb);color:#fff;font-size:34px;font-weight:300;box-shadow:0 12px 28px rgba(37,99,235,.45);cursor:pointer;z-index:6}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}.row .d{flex:1;min-width:0}.row .d div:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.sm{font-size:12px;color:var(--mut)}
+.tag{font-size:10px;background:var(--warn);color:#fff;padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:700}
+.x{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer;padding:4px 8px;border-radius:10px}
+.month{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
+.month button{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:14px;width:42px;height:42px;font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+.month span{font-weight:800;min-width:170px;text-align:center;font-size:16px}
+.bar{height:12px;background:var(--bd);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0d9488,#2563eb);border-radius:8px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart .p{display:flex;align-items:flex-end;gap:4px;height:100%;width:100%;justify-content:center}
+.chart .p i{width:40%;max-width:24px;border-radius:8px 8px 0 0;min-height:3px}
+input,select,button.btn{font:inherit}
+input,select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);margin-bottom:12px;font-size:15px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px;font-weight:600}
+button.btn{background:linear-gradient(135deg,#0d9488,#2563eb);color:#fff;border:0;border-radius:14px;padding:14px 18px;cursor:pointer;font-weight:700;width:100%;box-shadow:0 8px 20px rgba(37,99,235,.25)}
+button.btn.sec{background:var(--bg);color:var(--tx);border:1px solid var(--bd);box-shadow:none}
+dialog{border:0;border-radius:24px;padding:22px;width:min(92vw,420px);background:var(--card);color:var(--tx);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(5,20,18,.55)}
+.seg{display:flex;gap:8px;margin-bottom:14px}
+.seg button{flex:1;padding:12px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-weight:700;cursor:pointer}
+.seg button.on.o{background:var(--out);color:#fff;border-color:var(--out)}
+.seg button.on.i{background:var(--in);color:#fff;border-color:var(--in)}
+.empty{text-align:center;color:var(--mut);padding:28px 0;font-weight:600}
+.pg{display:none}.pg.on{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:6px}
+.hd{display:flex;gap:8px;align-items:center}
+.sairBtn{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;box-shadow:var(--shadow)}
+.apoio{max-width:440px;margin:0 auto;text-align:center;padding-top:8px}
+.apoio-hero{background:linear-gradient(135deg,#0d9488,#2563eb);color:#fff;border-radius:26px;padding:32px 22px;margin-bottom:18px;box-shadow:0 14px 34px rgba(37,99,235,.28)}
+.apoio-ico{font-size:48px;margin-bottom:8px}
+.apoio-hero h2{font-size:24px;color:#fff;margin:0 0 10px;font-weight:800}
+.apoio-hero p{margin:0;font-size:14px;line-height:1.55;color:#e0f2fe}
+.apoio-btn{display:block;text-decoration:none;font-weight:800;border-radius:16px;padding:16px;margin:0 0 8px;font-size:16px;box-shadow:var(--shadow)}
+.apoio-btn.mp{background:#009ee3;color:#fff}
+.apoio-btn.lp{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.apoio-note{font-size:12px;color:var(--mut);margin:0 0 16px}
+.apoio-sep{font-size:12px;color:var(--mut);margin:16px 0;font-weight:700}
+</style>
+<div class="wrap">
+<header><h1>💰 <span data-i="app">MonetizaPro</span></h1><div class="hd"><span class="sm" id="hoje"></span><button class="sairBtn" onclick="tab('apoio',this)" style="background:var(--pri);color:#fff;border-color:var(--pri);font-weight:700">💙 Doar</button></div></header>
+
+<!-- RESUMO -->
+<section class="pg on" id="s-resumo">
+  <div class="month"><button onclick="mv(-1)">‹</button><span id="mes">Dezembro de 2026</span><button onclick="mv(1)">›</button></div>
+  <div class="card big"><div class="k" data-i="saldoHoje">Saldo hoje</div><div class="v" id="saldoHoje">R$ 0,00</div>
+    <div class="k" style="margin-top:8px" data-i="saldoProj">Saldo projetado até o fim do mês</div><div class="v" style="font-size:20px" id="saldoProj">R$ 0,00</div></div>
+  <div class="grid">
+    <div class="card"><div class="k" data-i="recMes">Receitas do mês</div><div class="v in" id="rec">R$ 0,00</div></div>
+    <div class="card"><div class="k" data-i="despMes">Despesas do mês</div><div class="v out" id="desp">R$ 0,00</div></div>
+    <div class="card"><div class="k" data-i="jaGastei">Já gastei</div><div class="v out" id="gasto">R$ 0,00</div></div>
+    <div class="card"><div class="k" data-i="vouGastar">Vou gastar (previsto)</div><div class="v warn" id="prev">R$ 0,00</div></div>
+  </div>
+  <div class="card"><h2 data-i="ultimos6">Últimos 6 meses</h2><div class="chart" id="chart"></div>
+    <div class="sm" style="margin-top:8px"><span class="dot" style="background:var(--in)"></span><span data-i="receitas">Receitas</span><span class="dot" style="background:var(--out);margin-left:10px"></span><span data-i="despesas">Despesas</span></div></div>
+  <div class="card"><h2 data-i="porCat">Gastos por categoria</h2><div id="cats"></div></div>
+</section>
+
+<!-- APOIO -->
+<section class="pg" id="s-apoio">
+<style>
+.apoio{max-width:440px;margin:0 auto;text-align:center;padding-top:8px}
+.apoio-hero{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:20px;padding:28px 20px;margin-bottom:16px}
+.apoio-ico{font-size:40px;margin-bottom:6px}
+.apoio-hero h2{font-size:22px;color:#fff;margin:0 0 8px}
+.apoio-hero p{margin:0;font-size:14px;line-height:1.5;color:#d5f5f0}
+.apoio-btn{display:block;text-decoration:none;font-weight:700;border-radius:12px;padding:15px;margin:0 0 6px;font-size:15px}
+.apoio-btn.mp{background:#009ee3;color:#fff}
+.apoio-btn.lp{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.apoio-note{font-size:12px;color:var(--mut);margin:0 0 14px}
+.apoio-sep{font-size:12px;color:var(--mut);margin:14px 0}
+</style>
+<div class="apoio">
+  <div class="apoio-hero">
+    <div class="apoio-ico">💙</div>
+    <h2>Apoie o MonetizaPro</h2>
+    <p>O app é gratuito e vai continuar sendo. Se ele ajuda você a organizar o dinheiro, sua contribuição mantém o projeto no ar e ajuda a fazer as próximas versões.</p>
+  </div>
+  <a class="apoio-btn mp" href="https://www.mercadopago.com.br/" target="_blank" rel="noopener">Apoiar pelo Mercado Pago</a>
+  <p class="apoio-note">Pagamento direto no Mercado Pago, com o valor que você quiser.</p>
+  <div class="apoio-sep">ou</div>
+  <a class="apoio-btn lp" href="https://widget.livepix.gg/embed/60ca5b53-6255-432b-9842-cafb3214d7eb" target="_blank" rel="noopener">Apoiar pelo Livepix</a>
+  <p class="apoio-note">A doação é voluntária e não libera nenhum recurso extra no app.</p>
+</div>
+</section>
+
+<!-- LANÇAMENTOS -->
+<section class="pg" id="s-lanc">
+  <div class="month"><button onclick="mv(-1)">‹</button><span id="mes2">Dezembro de 2026</span><button onclick="mv(1)">›</button></div>
+  <div class="card" id="lista"></div>
+</section>
+
+<!-- EVENTOS -->
+<section class="pg" id="s-ev">
+  <button class="btn" onclick="abrirEv()" style="margin-bottom:12px" data-i="novoEv">+ Novo evento / meta (festa, viagem...)</button>
+  <div id="evs"></div>
+</section>
+
+<!-- CÂMBIO -->
+<section class="pg" id="s-mais">
+  <div class="card"><h2 data-i="cotacao">💱 Cotação do dinheiro</h2><div id="cot" class="sm" data-i="carregando">Carregando...</div>
+    <div style="margin-top:12px" class="two"><div><label data-i="valor">Valor</label><input id="cv" type="text" inputmode="decimal" value="100" oninput="conv()"></div>
+    <div><label data-i="moeda">Moeda</label><select id="cm" onchange="conv()"></select></div></div>
+    <div id="cr" style="font-weight:700"></div></div>
+  <div class="card"><h2 data-i="dados">Seus dados</h2>
+    <p class="sm" data-i="dadosInfo">Tudo fica salvo só neste aparelho. Faça backup de vez em quando.</p>
+    <button class="btn sec" onclick="exportar()" style="margin-bottom:8px" data-i="exportar">⬇ Exportar backup</button>
+    <button class="btn sec" onclick="document.getElementById('imp').click()" style="margin-bottom:8px" data-i="importar">⬆ Importar backup</button>
+    <input type="file" id="imp" accept=".json" hidden onchange="importar(event)">
+    <button class="btn sec" onclick="limpar()" style="color:var(--out)" data-i="apagar">🗑 Apagar tudo</button></div>
+</section>
+</div>
+
+<button class="fab" onclick="abrirTx()">+</button>
+<nav>
+  <button class="on" onclick="tab('resumo',this)"><b>📊</b><span data-i="navRes">Resumo</span></button>
+  <button onclick="tab('lanc',this)"><b>🧾</b><span data-i="navLanc">Lançamentos</span></button>
+  <button onclick="tab('ev',this)"><b>🎉</b><span data-i="navEv">Eventos</span></button>
+  <button onclick="tab('mais',this)"><b>💱</b><span data-i="navCam">Câmbio</span></button>
+</nav>
+
+<!-- MODAL LANÇAMENTO -->
+<dialog id="mTx"><form method="dialog" onsubmit="return false">
+  <h2 data-i="novoLanc">Novo lançamento</h2>
+  <div class="seg"><button type="button" class="on o" id="bo" onclick="setTipo('out')" data-i="despesa">Despesa</button><button type="button" id="bi" onclick="setTipo('in')" data-i="receita">Receita</button></div>
+  <label data-i="descricao">Descrição</label><input id="fd" data-ph="ex" maxlength="60">
+  <div class="two"><div><label data-i="valorR">Valor (R$)</label><input id="fv" type="text" inputmode="decimal" placeholder="0,00"></div>
+  <div><label data-i="data">Data</label><input id="fdt" type="date"></div></div>
+  <div class="two"><div><label data-i="categoria">Categoria</label><select id="fc"></select></div>
+  <div><label data-i="eventoOp">Evento (opcional)</label><select id="fe"></select></div></div>
+  <label data-i="repetir">Repetir por quantos meses? (1 = só uma vez)</label><input id="fr" type="number" min="1" max="60" value="1">
+  <div class="two"><button type="button" class="btn sec" onclick="mTx.close()" data-i="cancelar">Cancelar</button><button type="button" class="btn" onclick="salvarTx()" data-i="salvar">Salvar</button></div>
+</form></dialog>
+
+<!-- MODAL EVENTO -->
+<dialog id="mEv"><form method="dialog" onsubmit="return false">
+  <h2 data-i="novoEvMeta">Novo evento / meta</h2>
+  <label data-i="nome">Nome</label><input id="en" data-ph="exNome" maxlength="50">
+  <div class="two"><div><label data-i="orcR">Orçamento (R$)</label><input id="eb" type="text" inputmode="decimal" placeholder="0,00"></div>
+  <div><label data-i="data">Data</label><input id="ed" type="date"></div></div>
+  <div class="two"><button type="button" class="btn sec" onclick="mEv.close()" data-i="cancelar">Cancelar</button><button type="button" class="btn" onclick="salvarEv()" data-i="criar">Criar</button></div>
+</form></dialog>
+
+<script>
+const CATS={out:['Alimentação','Moradia','Transporte','Lazer','Festa','Saúde','Educação','Compras','Contas','Outros'],in:['Salário','Extra','Presente','Investimento','Outros']};
+const COR=['#0f766e','#2563eb','#d97706','#9333ea','#db2777','#16a34a','#dc2626','#0891b2','#65a30d','#6b7280'];
+const KEY='meu_dinheiro_v1';
+const LANG=(navigator.language||'pt').slice(0,2).toLowerCase();
+const L=['pt','en','es'].includes(LANG)?LANG:'en';
+const LOC={pt:'pt-BR',en:'en-US',es:'es-ES'}[L];
+const T={
+pt:{app:'MonetizaPro',bemVindo:'Bem-vindo ao MonetizaPro!',bemVindoTxt:'Aqui você vai ter uma simulação para o seu dinheiro. Coloque quanto você recebe ou uma quantia qualquer e veja quanto já gastou e quanto vai gastar. Dá para organizar festas, viagens e outros planos, com várias contas ao mesmo tempo.',entrar:'Entrar',sair:'Sair',saldoHoje:'Saldo hoje',saldoProj:'Saldo projetado até o fim do mês',recMes:'Receitas do mês',despMes:'Despesas do mês',jaGastei:'Já gastei',vouGastar:'Vou gastar (previsto)',ultimos6:'Últimos 6 meses',receitas:'Receitas',despesas:'Despesas',porCat:'Gastos por categoria',nenhumaDesp:'Nenhuma despesa neste mês.',nadaAinda:'Nada por aqui ainda.<br>Toque no + para adicionar.',previsto:'previsto',novoEv:'+ Novo evento / meta (festa, viagem...)',crieEv:'Crie um evento para controlar quanto vai gastar numa festa, viagem ou meta.',semData:'Sem data',gasto:'Gasto',orc:'Orçamento',estourou:'Estourou',aindaDa:'Ainda dá pra gastar',addGasto:'+ Adicionar gasto',cotacao:'💱 Cotação do dinheiro',carregando:'Carregando...',semNet:'Sem internet para buscar as cotações.',valor:'Valor',moeda:'Moeda',dados:'Seus dados',dadosInfo:'Tudo fica salvo só neste aparelho. Faça backup de vez em quando.',exportar:'⬇ Exportar backup',importar:'⬆ Importar backup',apagar:'🗑 Apagar tudo',novoLanc:'Novo lançamento',despesa:'Despesa',receita:'Receita',descricao:'Descrição',ex:'Ex: Mercado',valorR:'Valor (R$)',data:'Data',categoria:'Categoria',eventoOp:'Evento (opcional)',nenhum:'— nenhum —',repetir:'Repetir por quantos meses? (1 = só uma vez)',cancelar:'Cancelar',salvar:'Salvar',novoEvMeta:'Novo evento / meta',nome:'Nome',exNome:'Ex: Festa de aniversário',orcR:'Orçamento (R$)',criar:'Criar',navRes:'Resumo',navLanc:'Lançamentos',navEv:'Eventos',navCam:'Câmbio',dolar:'Dólar',euro:'Euro',libra:'Libra',bitcoin:'Bitcoin',alertSalvar:'Não consegui salvar os dados neste navegador.',alertPreencha:'Preencha descrição, valor e data.',alertNome:'Informe o nome e o orçamento.',confDel:'Apagar este lançamento?',confDelEv:'Apagar o evento e os gastos ligados a ele?',confLimpa:'Apagar TODOS os dados? Não dá para desfazer.',confImp:'Substituir os dados atuais pelo backup?',alertArq:'Arquivo inválido.'},
+en:{app:'MonetizaPro',bemVindo:'Welcome to MonetizaPro!',bemVindoTxt:'Here you get a simulation for your money. Enter how much you earn or any amount and see how much you have already spent and how much you plan to spend. You can organize parties, trips and other plans, with several budgets at once.',entrar:'Enter',sair:'Exit',saldoHoje:'Balance today',saldoProj:'Projected balance at month end',recMes:'Income this month',despMes:'Expenses this month',jaGastei:'Already spent',vouGastar:'Planned to spend',ultimos6:'Last 6 months',receitas:'Income',despesas:'Expenses',porCat:'Spending by category',nenhumaDesp:'No expenses this month.',nadaAinda:'Nothing here yet.<br>Tap + to add.',previsto:'planned',novoEv:'+ New event / goal (party, trip...)',crieEv:'Create an event to control how much you will spend on a party, trip or goal.',semData:'No date',gasto:'Spent',orc:'Budget',estourou:'Over budget by',aindaDa:'You can still spend',addGasto:'+ Add expense',cotacao:'💱 Exchange rates',carregando:'Loading...',semNet:'No internet to load the rates.',valor:'Amount',moeda:'Currency',dados:'Your data',dadosInfo:'Everything is saved only on this device. Make a backup now and then.',exportar:'⬇ Export backup',importar:'⬆ Import backup',apagar:'🗑 Delete all',novoLanc:'New entry',despesa:'Expense',receita:'Income',descricao:'Description',ex:'Ex: Groceries',valorR:'Amount (R$)',data:'Date',categoria:'Category',eventoOp:'Event (optional)',nenhum:'— none —',repetir:'Repeat for how many months? (1 = just once)',cancelar:'Cancel',salvar:'Save',novoEvMeta:'New event / goal',nome:'Name',exNome:'Ex: Birthday party',orcR:'Budget (R$)',criar:'Create',navRes:'Summary',navLanc:'Entries',navEv:'Events',navCam:'Exchange',dolar:'US Dollar',euro:'Euro',libra:'Pound',bitcoin:'Bitcoin',alertSalvar:'I could not save the data in this browser.',alertPreencha:'Fill in description, amount and date.',alertNome:'Enter the name and the budget.',confDel:'Delete this entry?',confDelEv:'Delete the event and the expenses linked to it?',confLimpa:'Delete ALL data? This cannot be undone.',confImp:'Replace the current data with the backup?',alertArq:'Invalid file.'},
+es:{app:'MonetizaPro',bemVindo:'¡Bienvenido a MonetizaPro!',bemVindoTxt:'Aquí tendrás una simulación para tu dinero. Anota cuánto ganas o cualquier cantidad y mira cuánto ya gastaste y cuánto piensas gastar. Puedes organizar fiestas, viajes y otros planes, con varios presupuestos a la vez.',entrar:'Entrar',sair:'Salir',saldoHoje:'Saldo de hoy',saldoProj:'Saldo previsto al final del mes',recMes:'Ingresos del mes',despMes:'Gastos del mes',jaGastei:'Ya gasté',vouGastar:'Voy a gastar (previsto)',ultimos6:'Últimos 6 meses',receitas:'Ingresos',despesas:'Gastos',porCat:'Gastos por categoría',nenhumaDesp:'Ningún gasto este mes.',nadaAinda:'Todavía no hay nada.<br>Toca el + para agregar.',previsto:'previsto',novoEv:'+ Nuevo evento / meta (fiesta, viaje...)',crieEv:'Crea un evento para controlar cuánto vas a gastar en una fiesta, viaje o meta.',semData:'Sin fecha',gasto:'Gasto',orc:'Presupuesto',estourou:'Te pasaste por',aindaDa:'Todavía puedes gastar',addGasto:'+ Agregar gasto',cotacao:'💱 Cotización',carregando:'Cargando...',semNet:'Sin internet para buscar las cotizaciones.',valor:'Valor',moeda:'Moneda',dados:'Tus datos',dadosInfo:'Todo se guarda solo en este dispositivo. Haz una copia de seguridad de vez en cuando.',exportar:'⬇ Exportar 
